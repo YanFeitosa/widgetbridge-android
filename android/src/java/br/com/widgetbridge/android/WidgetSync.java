@@ -53,17 +53,25 @@ final class WidgetSync {
     static CardSpec current(Context c) {
         try { return CardSpec.parse(state(c).getString("card","")); } catch(Exception ignored) { return null; }
     }
-    static synchronized String pair(Context c,String token) {
-        Pairing config=Pairing.parse(token,BuildConfig.BRIDGE_ENDPOINT);
-        if (config==null) return "Código inválido. Confere se copiou o código inteiro.";
-        return get(c,config.endpoint,config.token,true);
+    static synchronized String pairLink(Context c, String code) {
+        try {
+            Pairing config=LinkInvitation.redeem(code);
+            if (!saveToken(c,config.endpoint,config.token)) return "O Android não salvou a conexão.";
+            String result=get(c,config.endpoint,config.token,true);
+            if (result!=null) return "Conexão salva. Tentando receber o card: "+result;
+            return null;
+        } catch (LinkInvitation.Expired e) {
+            return "Este convite expirou ou já foi usado. Peça outro no chat.";
+        } catch (Exception e) {
+            return "Não consegui abrir este convite. Confere a internet ou pede outro no chat.";
+        }
     }
     static synchronized String fetch(Context c) {
         if (!paired(c)) return "Ainda não conectado.";
         try { String endpoint=state(c).getString("endpoint",BuildConfig.BRIDGE_ENDPOINT);
             if (!Pairing.validEndpoint(endpoint)) return "Endereço inválido. Desconecta e gera um novo código.";
             return get(c,endpoint,readToken(c),false); }
-        catch(Exception ignored) { return "Não consegui ler o código salvo. Conecta de novo."; }
+        catch(Exception ignored) { return "Não consegui recuperar a conexão. Desconecta e usa um novo convite."; }
     }
 
     private static String get(Context c,String endpoint,String token,boolean pairing) {
@@ -78,7 +86,7 @@ final class WidgetSync {
             conn.setRequestProperty("Accept","application/json");
             conn.setUseCaches(false);
             int status=conn.getResponseCode();
-            if(status==401 || status==403) return "Código não aceito. Confere o código de conexão.";
+            if(status==401 || status==403) return "Conexão não aceita pelo serviço. Pede um novo convite no ChatGPT.";
             if(status!=200) return "A conexão não respondeu. Tenta novamente.";
             String raw;
             try(InputStream in=conn.getInputStream();ByteArrayOutputStream bytes=new ByteArrayOutputStream()) {
@@ -90,7 +98,7 @@ final class WidgetSync {
                 raw=new String(bytes.toByteArray(),StandardCharsets.UTF_8);
             }
             CardSpec incoming=CardSpec.parse(raw), old=current(c);
-            if(pairing && !saveToken(c,endpoint,token)) return "Não consegui salvar o código.";
+            
             SharedPreferences.Editor edit=state(c).edit().putLong("synced_at",System.currentTimeMillis());
             boolean changed=pairing || old==null || incoming.version>old.version;
             if(changed) edit.putString("card",raw);

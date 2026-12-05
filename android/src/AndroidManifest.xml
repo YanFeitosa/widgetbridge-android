@@ -5,10 +5,16 @@
     <queries><package android:name="com.openai.chatgpt"/></queries>
     <application android:label="@string/app_name" android:icon="@drawable/widgets_glyph"
         android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
-        <activity android:name=".SetupActivity" android:exported="true">
+        <activity android:name=".SetupActivity" android:exported="true" android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="widgetbridge-link.yanfclaudio2002.workers.dev" android:path="/conectar"/>
             </intent-filter>
         </activity>
         <activity android:name=".OpenJackActivity" android:exported="false" android:noHistory="true"

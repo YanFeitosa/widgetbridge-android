@@ -33,7 +33,7 @@ function parse(value) {
   if (!title || title.length>42 || subtitle.length>90) return null;
   return {title,subtitle,style:value.style,variant:value.variant};
 }
-async function read(req) {
+async function read(req,validate=parse) {
   const reported=Number(req.headers.get('content-length') || 0);
   if (reported>MAX_BODY) return {error:413};
   const reader=req.body?.getReader();
@@ -47,12 +47,32 @@ async function read(req) {
       body+=decoder.decode(value,{stream:true});
     }
     body+=decoder.decode();
-    const value=parse(JSON.parse(body)); return value ? {value}:{error:400};
+    const value=validate(JSON.parse(body)); return value ? {value}:{error:400};
   } catch {return {error:400};}
   finally {reader.releaseLock();}
 }
+const digestHex = async code => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(code))),
+  b=>b.toString(16).padStart(2,'0')).join('');
+function grantRequest(input) {
+  return input && typeof input==='object' && !Array.isArray(input) &&
+    Object.keys(input).length===1 && typeof input.code==='string' && HEX.test(input.code) ? input.code:null;
+}
+async function redeem(req,env) {
+  if(req.method!=='POST') return json({error:'method_not_allowed'},405,{allow:'POST'});
+  if(!/^application\/json(?:\s*;.*)?$/i.test(req.headers.get('content-type')||''))
+    return json({error:'unsupported_content_type'},415);
+  const {value:code,error}=await read(req,grantRequest);
+  if(error) return json({error:error===413?'body_too_large':'invalid_invite'},error);
+  try {
+    const digest=await digestHex(code);
+    const row=await env.WIDGET_DB.prepare(`DELETE FROM widget_pair_grants
+      WHERE digest=? AND expires_at>=unixepoch() RETURNING iv,box`).bind(digest).first();
+    return row ? json(row) : json({error:'expired_or_used'},410);
+  } catch {return json({error:'unavailable'},503);}
+}
 export default {async fetch(req,env) {
   const url = new URL(req.url);
+  if(url.pathname === "/v1/pair/redeem" && !url.search) return redeem(req,env);
   if(url.pathname!=='/v1/widget' || url.search) return json({error:'not_found'},404);
   if(!['GET','PUT'].includes(req.method)) return json({error:'method_not_allowed'},405,{allow:'GET, PUT'});
   const role=await access(req,env);

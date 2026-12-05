@@ -12,7 +12,7 @@ out="$(pwd)/build"
 rm -rf "$out"/{gen,classes,dex}
 mkdir -p "$out"/{gen,classes,dex}
 "$bt/aapt2" compile --dir src/res -o "$out/res.zip"
-"$bt/aapt2" link -I "$jar" --manifest src/AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 --version-name 0.1.0 --version-code 1 --java "$out/gen" -o "$out/unsigned.apk" "$out/res.zip"
+"$bt/aapt2" link -I "$jar" --manifest src/AndroidManifest.xml --min-sdk-version 26 --target-sdk-version 34 --version-name 0.1.2 --version-code 3 --java "$out/gen" -o "$out/unsigned.apk" "$out/res.zip"
 find src/java "$out/gen" -name '*.java' -print0 | xargs -0 javac --release 17 -encoding UTF-8 -classpath "$jar" -d "$out/classes"
 find "$out/classes" -name '*.class' -print0 | xargs -0 "$bt/d8" --min-api 26 --lib "$jar" --output "$out/dex"
 (cd "$out/dex"; zip -q -j "$out/unsigned.apk" classes*.dex)
