@@ -6,8 +6,7 @@ Cada instalação do Worker guarda um card privado. Se adicionares várias cópi
 
 ## Instalar com o ChatGPT
 
-1. No Android 8 ou mais recente, [baixa o APK deste repositório](dist/WidgetBridge-Android.apk) e instala. Se o GitHub mostrar a página do arquivo, usa **Download raw file**. Confere a origem; não instala cópias enviadas por outras pessoas. Se o Android pedir autorização para instalar desta origem, podes desativá-la após instalar.
-   O [checksum SHA-256](dist/SHA256SUMS.txt) permite conferir o arquivo baixado.
+1. **Google Play: publicação pendente.** Quando publicada, a versão oficial do app para Android 8 ou mais recente será indicada aqui pelo link da Play Store. Durante o piloto, instale apenas o APK de teste recebido diretamente do mantenedor; este repositório não distribui o APK.
 2. No app **WidgetBridge**, toca no link **Copiar instruções para colar no ChatGPT**, ou copia o texto de [PROMPT.md](PROMPT.md). Cola em um chat privado. O texto é público e não inclui o código de pareamento. Colar a mensagem não instala uma skill automaticamente. O ChatGPT pode seguir o guia se tiver terminal ou conector com acesso à tua conta Cloudflare; sem esses recursos, ele orienta a instalação manual.
 3. Usa um Worker e um banco D1 dedicados na **tua conta Cloudflare**. Se o assistente for executar, ele deve confirmar a conta e explicar o que vai criar. Entra na conta quando necessário, sem colar senha ou token de administrador no chat. O passo a passo abaixo é o mesmo para uma instalação assistida e uma manual.
 4. Depois que o serviço passar no teste, cola o código privado de leitura **no app**, toca em **Conectar** e aceita o pedido do Android para adicionar o widget. Se não aparecer o pedido, segura uma área vazia na tela inicial, abre **Widgets** e procura **WidgetBridge**. Instalação e adição não podem ser aprovadas pelo assistente.
