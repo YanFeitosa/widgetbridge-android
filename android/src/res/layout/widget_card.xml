@@ -1,0 +1,18 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/card_dark" android:paddingStart="10dp" android:paddingEnd="9dp"
+    android:orientation="horizontal" android:gravity="center_vertical">
+    <ImageView android:layout_width="35dp" android:layout_height="39dp"
+        android:src="@drawable/widgets_glyph" android:scaleType="fitCenter"
+        android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="2dp" android:importantForAccessibility="noHideDescendants">
+        <TextView android:id="@+id/card_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/placeholder_title" android:textColor="#FFFFFF" android:textStyle="bold"
+            android:textSize="13sp" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"/>
+        <TextView android:id="@+id/card_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/placeholder_subtitle" android:textColor="#E4C7DE"
+            android:textSize="11sp" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false"
+            android:paddingTop="4dp"/>
+    </LinearLayout>
+</LinearLayout>

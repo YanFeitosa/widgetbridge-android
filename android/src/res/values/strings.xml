@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">WidgetBridge</string>
+    <string name="open_jack">Abrir o ChatGPT</string>
+    <string name="regular_chat">Abre o ChatGPT pra continuar.</string>
+    <string name="missing_app">Instala o app oficial do ChatGPT para usar este atalho.</string>
+    <string name="widget_description">Card privado de duas linhas, atualizado pelo teu assistente.</string>
+    <string name="placeholder_title">WidgetBridge</string>
+    <string name="placeholder_subtitle">Conecta pelo app</string>
+</resources>
