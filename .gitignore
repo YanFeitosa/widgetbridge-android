@@ -1,0 +1,12 @@
+/android/build/
+/worker/wrangler.toml
+/worker/.wrangler/
+.env*
+!.env.example
+*.jks
+*.keystore
+*.p12
+node_modules/
+.dev.vars*
+*.token
+*.header
